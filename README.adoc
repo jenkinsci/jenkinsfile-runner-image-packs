@@ -15,7 +15,11 @@ Everyone is contributed to contribite new packs and to extend the existing ones 
 
 == Available images
 
-* link:./maven[Maven/JDK]
+* link:./java[Java] - JDK 17, Maven and Gradle
+* link:./maven[Maven/JDK] - JDK 8 and Maven
+* link:./nodejs[Node.js]
+* link:./php[PHP]
+* link:./python[Python] - including machine learning libraries
 
 More images may be added later. Feel free to submit your own images
 (link:./CONTRIBUTING.adoc[How to contribute?]).

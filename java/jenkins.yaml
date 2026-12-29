@@ -1,0 +1,8 @@
+jenkins:
+  globalNodeProperties:
+    - envVars:
+        env:
+          - key: "JAVA_HOME"
+            value: "/opt/java/jdk-17"
+          - key: "PATH+JDK"
+            value: "/opt/java/jdk-17/bin"

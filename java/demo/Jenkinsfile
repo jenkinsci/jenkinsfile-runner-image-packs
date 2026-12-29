@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+    stages {
+        stage('JDK') {
+            steps {
+                sh 'java -version && javac -version'
+            }
+        }
+        stage('Maven') {
+            steps {
+                sh 'mvn --batch-mode --no-transfer-progress --show-version verify'
+            }
+        }
+        stage('Gradle') {
+            steps {
+                sh 'gradle --version'
+                sh 'gradle --no-daemon build'
+            }
+        }
+    }
+    post {
+        always {
+            junit 'target/surefire-reports/*.xml, build/test-results/test/*.xml'
+        }
+    }
+}
