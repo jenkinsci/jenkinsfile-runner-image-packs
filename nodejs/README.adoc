@@ -1,0 +1,24 @@
+= Jenkinsfile Runner - Node.js Package
+
+Jenkinsfile Runner base image for building Node.js projects.
+This image includes:
+
+* Node.js 24
+* npm and npx
+* Git client
+* Plugins from the Jenkinsfile Runner vanilla image, including Git and JUnit
+
+== Usage
+
+To build the image and run the demo, you will need Docker and `make`.
+Run the following commands from the root of the repository:
+
+* To build the image, execute `make build-nodejs`
+* To build the image and run the link:./demo[demo], execute `make test-nodejs`
+
+To run your own Pipeline, mount the project directory with its `Jenkinsfile` to `/workspace`:
+
+[source,bash]
+----
+docker run --rm -v $(pwd):/workspace jenkins4eval/jenkinsfile-runner:nodejs
+----

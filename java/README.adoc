@@ -1,0 +1,31 @@
+= Jenkinsfile Runner - Java Package
+
+Jenkinsfile Runner base image for building Java projects with Apache Maven or Gradle.
+This image includes:
+
+* Java Development Kit 17
+* Maven 3.9
+* Gradle 9
+* Git client
+* Plugins from the Jenkinsfile Runner vanilla image, including Git, JUnit and Configuration as Code
+
+Jenkinsfile Runner itself runs on Java 21.
+JDK 17 is set as `JAVA_HOME` and added to the `PATH` for the builds only, see link:./jenkins.yaml[jenkins.yaml].
+If you mount your own Configuration as Code directory to `/usr/share/jenkins/ref/casc`, keep these settings in it.
+
+For JDK 8, see the link:../maven[Maven package].
+
+== Usage
+
+To build the image and run the demo, you will need Docker and `make`.
+Run the following commands from the root of the repository:
+
+* To build the image, execute `make build-java`
+* To build the image and run the link:./demo[demo], execute `make test-java`
+
+To run your own Pipeline, mount the project directory with its `Jenkinsfile` to `/workspace`:
+
+[source,bash]
+----
+docker run --rm -v $(pwd):/workspace jenkins4eval/jenkinsfile-runner:java
+----

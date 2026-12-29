@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+    stages {
+        stage('Install') {
+            steps {
+                sh 'php --version && composer --version'
+                sh 'composer install --no-interaction --no-progress'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'vendor/bin/phpunit --log-junit test-results.xml tests'
+            }
+        }
+    }
+    post {
+        always {
+            junit 'test-results.xml'
+        }
+    }
+}
